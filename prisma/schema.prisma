@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model PageContent {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  subtitle    String?
+  heroTitle   String?
+  heroText    String?
+  heroPrimary String?
+  heroSecondary String?
+  sections    Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model VisaCountry {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  countryName       String
+  categorySlug      String
+  categoryName      String
+  excerpt           String
+  heroTitle         String
+  heroText          String
+  overview          String
+  highlights        Json
+  requiredDocuments Json
+  steps             Json
+  services          Json
+  processingTime    String
+  fees              String
+  faqs              Json
+  ctaTitle          String
+  ctaText           String
+  metaTitle         String?
+  metaDescription   String?
+  sortOrder         Int      @default(0)
+  featured          Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Destination {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  name              String
+  region            String
+  excerpt           String
+  heroTitle         String
+  heroText          String
+  overview          String
+  highlights        Json
+  packages          Json
+  includedItems     Json
+  excludedItems     Json
+  itinerary         Json
+  gallery           Json
+  faqs              Json
+  ctaTitle          String
+  ctaText           String
+  featured          Boolean  @default(false)
+  sortOrder         Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model BlogPost {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  excerpt         String
+  coverImage      String
+  category        String
+  publishedAt     DateTime
+  authorName      String
+  readTime        String
+  content         Json
+  featured        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Testimonial {
+  id         String   @id @default(cuid())
+  name       String
+  role       String
+  quote      String
+  rating     Int      @default(5)
+  location   String
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Inquiry {
+  id            String   @id @default(cuid())
+  fullName      String
+  phoneNumber   String
+  email         String
+  destination   String?
+  serviceType   String
+  travelDate    String?
+  travelers     Int?
+  notes         String?
+  source        String
+  createdAt     DateTime @default(now())
+}

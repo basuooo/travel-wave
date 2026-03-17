@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f4ee;
+  --foreground: #102b4a;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: #ffffff;
+  --muted: #667085;
+  --border: rgba(16, 43, 74, 0.1);
+  --primary: #102b4a;
+  --primary-strong: #0a1f36;
+  --accent: #ff7a1a;
+  --accent-strong: #e35e00;
+  --accent-soft: #ffe4d1;
+  --ring: rgba(255, 122, 26, 0.15);
+  --shadow: 0 24px 50px rgba(16, 43, 74, 0.1);
+  --radius-xl: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(255, 122, 26, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(16, 43, 74, 0.12), transparent 26%),
+    linear-gradient(180deg, #fcfbf8 0%, #f6f4ee 100%);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+html[dir="rtl"] body {
+  text-align: right;
+}
+
+html[dir="rtl"] .rtl-rotate {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .hero-grid > :first-child {
+  order: 2;
+}
+
+html[dir="rtl"] .hero-grid > :last-child {
+  order: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input,
+textarea,
+select {
+  text-align: start;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  margin-inline: auto;
+  width: min(1200px, calc(100% - 2rem));
+}
+
+.glass-panel {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.brand-outline {
+  position: relative;
+}
+
+.brand-outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 122, 26, 0.42), rgba(16, 43, 74, 0.18));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.section-space {
+  padding-block: 4.5rem;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+  }
+
+  .section-space {
+    padding-block: 6rem;
+  }
+}
